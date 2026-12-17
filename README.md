@@ -125,7 +125,7 @@ The application is organized around a React frontend, a Supabase service layer, 
 
 ```mermaid
 flowchart TD
-    U[User] --> APP[React Application]
+    U([USER]) --> APP[React Application]
     APP --> AUTH[Authentication]
     APP --> PROFILE[Profile Selector]
     PROFILE --> DASH[Progress Dashboard]
@@ -137,16 +137,25 @@ flowchart TD
     DASH --> STORY[Story Mode]
     DASH --> GITA[Daily Gita Quote]
 
-    AUTH --> SB[Supabase]
+    AUTH --> SB[(Supabase)]
     TASKS --> SB
     PROFILE --> SB
     NOTES --> SB
     STORY --> SB
-    STORY --> STORAGE[Supabase Storage]
+    STORY --> STORAGE[(Supabase Storage)]
     GITA --> API[BhagavadGita.io API]
 
     APP --> CAP[Capacitor]
     CAP --> ANDROID[Android App]
+    ANDROID --> E([END])
+
+    classDef main fill:#101214,stroke:#ff6040,color:#ffffff,stroke-width:2px
+    classDef service fill:#171113,stroke:#e34d32,color:#f5f5f5,stroke-width:1.5px
+    classDef terminal fill:#190d0a,stroke:#ff7548,color:#ffffff,stroke-width:2px
+    class U,E terminal
+    class APP,AUTH,PROFILE,DASH,TASKS,HISTORY,STATS,NOTES,STORY,GITA main
+    class SB,STORAGE,API,CAP,ANDROID service
+    linkStyle default stroke:#ff6040,stroke-width:1.7px
 ```
 
 ## Repository structure
