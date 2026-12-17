@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root, [data-theme="dark"] {
+  --bg-root:       #0a0c0f;
+  --bg-panel:      #111417;
+  --bg-card:       rgba(22, 26, 30, 0.7);
+  --bg-elevated:   rgba(28, 32, 38, 0.8);
+  --bg-hover:      #22272e;
+  --bg-active:     #282e37;
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-focus:  #4a9eff;
+
+  --text-1: #f0f4f8;
+  --text-2: #8b95a1;
+  --text-3: #546270;
+  --text-4: #3a434d;
+
+  --accent:        #4a9eff;
+  --accent-dim:    rgba(74,158,255,0.12);
+  --accent-glow:   rgba(74,158,255,0.25);
+
+  --green:         #3ecf8e;
+  --green-dim:     rgba(62,207,142,0.12);
+  --orange:        #f59e0b;
+  --orange-dim:    rgba(245,158,11,0.12);
+  --red:           #f04b4b;
+  --red-dim:       rgba(240,75,75,0.12);
+  --purple:        #a78bfa;
+  --purple-dim:    rgba(167,139,250,0.12);
+  --teal:          #06b6d4;
+
+  --priority-low:    #3ecf8e;
+  --priority-medium: #f59e0b;
+  --priority-high:   #f04b4b;
+
+  --font-ui:   'Outfit', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --r-sm:  6px;
+  --r-md:  10px;
+  --r-lg:  14px;
+  --r-xl:  20px;
+  --r-2xl: 28px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.6);
+}
+
+[data-theme="light"] {
+  --bg-root:       #f7f9fa;
+  --bg-panel:      #ffffff;
+  --bg-card:       rgba(255, 255, 255, 0.8);
+  --bg-elevated:   rgba(255, 255, 255, 0.9);
+  --bg-hover:      #eef1f4;
+  --bg-active:     #e1e6eb;
+  --border:        rgba(0, 0, 0, 0.08);
+  --border-subtle: rgba(0, 0, 0, 0.04);
+  --border-focus:  #2563eb;
+
+  --text-1: #111827;
+  --text-2: #4b5563;
+  --text-3: #6b7280;
+  --text-4: #9ca3af;
+
+  --accent:        #2563eb;
+  --accent-dim:    rgba(37,99,235,0.1);
+  --accent-glow:   rgba(37,99,235,0.2);
+
+  --green:         #10b981;
+  --green-dim:     rgba(16,185,129,0.1);
+  --orange:        #f59e0b;
+  --orange-dim:    rgba(245,158,11,0.1);
+  --red:           #ef4444;
+  --red-dim:       rgba(239,68,68,0.1);
+  --purple:        #8b5cf6;
+  --purple-dim:    rgba(139,92,246,0.1);
+  --teal:          #06b6d4;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+}
+
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-lg);
+}
+
+[data-theme="light"] body {
+  background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 50%, #f0f4f8 100%);
+  background-attachment: fixed;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-root);
+  color: var(--text-1);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+#root { height: 100%; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+button { cursor: pointer; font-family: var(--font-ui); border: none; background: none; }
+input, textarea, select { font-family: var(--font-ui); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.fade-in  { animation: fadeIn  0.25s ease both; }
+.scale-in { animation: scaleIn 0.2s ease both; }
+
+/* Stagger children */
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+.stagger > *:nth-child(5) { animation-delay: 160ms; }
+.stagger > *:nth-child(n+6) { animation-delay: 200ms; }
