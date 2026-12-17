@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1400&q=85" alt="Notebook and workspace representing personal planning and productivity" width="100%"/>
+  <img src="docs/images/progress-dashboard.svg" alt="Custom Progress Tracker daily dashboard mockup" width="100%"/>
 </p>
 
 ## Overview
@@ -25,7 +25,7 @@ The interface is built with React and Vite. Supabase provides authentication and
 
 ### 1. Daily task management
 
-<img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1200&q=85" alt="Planner and checklist representing daily task management" width="100%"/>
+<img src="docs/images/progress-dashboard.svg" alt="Custom Progress Tracker task management screen mockup" width="100%"/>
 
 - Add tasks for the current day.
 - Set task priority: low, medium, or high.
@@ -45,7 +45,7 @@ The interface is built with React and Vite. Supabase provides authentication and
 
 ### 3. Activity history and heatmap
 
-<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85" alt="Analytics dashboard visualization" width="100%"/>
+<img src="docs/images/activity-history.svg" alt="Custom Progress Tracker activity history and heatmap screen mockup" width="100%"/>
 
 - Review activity across the past year.
 - Explore a contribution-style heatmap based on completed tasks.
@@ -68,7 +68,7 @@ Notes are intentionally excluded from task performance calculations.
 
 ### 5. Notes
 
-<img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=85" alt="Notebook for personal notes and reflections" width="100%"/>
+<img src="docs/images/story-journal.svg" alt="Custom Progress Tracker Story Mode journal screen mockup" width="100%"/>
 
 - Create notes with a title and content.
 - Edit existing notes.
@@ -89,7 +89,7 @@ Notes are intentionally excluded from task performance calculations.
 
 ### 7. Daily Bhagavad Gita inspiration
 
-<img src="https://images.unsplash.com/photo-1604608672516-7c7b4c1f6b6b?auto=format&fit=crop&w=1200&q=85" alt="Traditional book and peaceful reading setting" width="100%"/>
+<img src="docs/images/story-journal.svg" alt="Custom Progress Tracker reflection and inspiration interface mockup" width="100%"/>
 
 - Display a randomly selected Bhagavad Gita verse on the Today view.
 - Show chapter and verse information with the Sanskrit text and translation.
@@ -154,6 +154,11 @@ flowchart TD
 ```text
 ProgressTracker/
 ├── android/                         # Capacitor Android project
+├── docs/
+│   └── images/
+│       ├── progress-dashboard.svg   # Custom dashboard and task UI mockup
+│       ├── activity-history.svg     # Custom activity heatmap UI mockup
+│       └── story-journal.svg        # Custom Story Mode UI mockup
 ├── public/                          # Static assets and app icons
 ├── src/
 │   ├── components/
@@ -286,7 +291,7 @@ Refer to the actual Supabase queries in `src/lib/db.js` when defining columns an
 ## Future improvements
 
 - Add a versioned SQL migration/schema and documented RLS policies.
-- Add actual application screenshots to a dedicated `docs/images/` or `assets/` directory.
+- Replace the illustrative UI mockups with screenshots captured from the running application when available.
 - Add automated tests for task calculations, streaks, and data operations.
 - Add export and backup options for tasks, notes, and journal entries.
 - Move story photos to Supabase Storage and use controlled access for private media.
